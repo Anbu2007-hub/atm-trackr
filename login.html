@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Log In - ATM Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page" data-auth-mode="login">
+  <header class="header">
+    <div>
+      <h1><a href="index.html" class="brand-link">ATM Tracker</a></h1>
+      <p>Find and report nearby ATMs</p>
+    </div>
+
+    <div class="header-actions">
+      <a href="index.html" class="outline-button">Back to Map</a>
+      <a href="signup.html" class="primary-button">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="panel auth-card" aria-labelledby="loginHeading">
+      <div class="auth-header">
+        <span class="auth-badge">Account Access</span>
+        <h2 id="loginHeading">Welcome back</h2>
+        <p class="auth-subtitle">
+          Log in to add new ATMs and keep availability details up to date.
+        </p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">Email address</label>
+        <input
+          id="loginEmail"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <div class="label-row">
+          <label for="loginPassword">Password</label>
+          <button
+            id="forgotPasswordButton"
+            class="link-button"
+            type="button"
+          >
+            Forgot password?
+          </button>
+        </div>
+
+        <div class="password-field">
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            class="password-toggle"
+            type="button"
+            data-toggle-password="loginPassword"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+
+        <button
+          id="loginSubmitButton"
+          class="primary-button full-width"
+          type="submit"
+        >
+          Log In
+        </button>
+
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer">
+        <p>
+          Don&apos;t have an account?
+          <a href="signup.html" class="auth-link">Create one</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

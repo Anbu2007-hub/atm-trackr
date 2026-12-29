@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Sign Up - ATM Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page" data-auth-mode="signup">
+  <header class="header">
+    <div>
+      <h1><a href="index.html" class="brand-link">ATM Tracker</a></h1>
+      <p>Find and report nearby ATMs</p>
+    </div>
+
+    <div class="header-actions">
+      <a href="index.html" class="outline-button">Back to Map</a>
+      <a href="login.html" class="primary-button">Log In</a>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="panel auth-card" aria-labelledby="signupHeading">
+      <div class="auth-header">
+        <span class="auth-badge">Create Account</span>
+        <h2 id="signupHeading">Join ATM Tracker</h2>
+        <p class="auth-subtitle">
+          Sign up to contribute ATM locations and report cash status.
+        </p>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          placeholder="Aarav Sharma"
+          autocomplete="name"
+          minlength="2"
+          required
+        >
+
+        <label for="signupEmail">Email address</label>
+        <input
+          id="signupEmail"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="signupPassword">Password</label>
+        <div class="password-field">
+          <input
+            id="signupPassword"
+            name="password"
+            type="password"
+            placeholder="At least 6 characters"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+          <button
+            class="password-toggle"
+            type="button"
+            data-toggle-password="signupPassword"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-field">
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+          <button
+            class="password-toggle"
+            type="button"
+            data-toggle-password="confirmPassword"
+            aria-label="Show confirm password"
+            aria-pressed="false"
+          >
+            Show
+          </button>
+        </div>
+
+        <button
+          id="signupSubmitButton"
+          class="primary-button full-width"
+          type="submit"
+        >
+          Create Account
+        </button>
+
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer">
+        <p>
+          Already have an account?
+          <a href="login.html" class="auth-link">Log in</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

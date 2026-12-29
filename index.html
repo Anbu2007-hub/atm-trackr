@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ATM Tracker</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div>
+      <h1><a href="index.html" class="brand-link">ATM Tracker</a></h1>
+      <p>Find and report nearby ATMs</p>
+    </div>
+
+    <div class="header-actions">
+      <button id="locateButton" class="primary-button" type="button">
+        Start Live Location
+      </button>
+
+      <div id="guestActions" class="auth-actions">
+        <a href="login.html" class="outline-button">Log In</a>
+        <a href="signup.html" class="outline-button outline-accent">Sign Up</a>
+      </div>
+
+      <div id="userActions" class="auth-actions" hidden>
+        <span id="userGreeting" class="user-badge"></span>
+        <button id="logoutButton" class="outline-button" type="button">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Find &amp; Track an ATM</h2>
+
+        <label for="searchInput">Search by ATM, bank, or address</label>
+        <div class="manual-location-row">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="e.g. SBI, HDFC, Indian Bank ATM"
+            autocomplete="off"
+          >
+          <button
+            id="searchAtmButton"
+            class="secondary-button"
+            type="button"
+          >
+            Search
+          </button>
+        </div>
+
+        <div class="filter-grid">
+          <div>
+            <label for="statusFilter">ATM status</label>
+            <select id="statusFilter">
+              <option value="all">All ATMs</option>
+              <option value="working">Working</option>
+              <option value="cash-low">Cash low</option>
+              <option value="out-of-service">Out of service</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="radiusFilter">Max distance</label>
+            <select id="radiusFilter">
+              <option value="all">Any distance</option>
+              <option value="1">Within 1 km</option>
+              <option value="2">Within 2 km</option>
+              <option value="5">Within 5 km</option>
+              <option value="10">Within 10 km</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="trackNearestButton"
+          class="primary-button full-width"
+          type="button"
+        >
+          Track Nearest ATM
+        </button>
+
+        <p id="atmSourceMessage" class="message" aria-live="polite"></p>
+
+        <p id="locationMessage" class="message" aria-live="polite">
+          Waiting for live location permission to track nearby ATMs.
+        </p>
+
+        <div class="manual-location-box">
+          <label for="manualLocationInput">
+            Wrong location? Set your area manually
+          </label>
+          <div class="manual-location-row">
+            <input
+              id="manualLocationInput"
+              type="text"
+              placeholder="e.g. Chengalpattu or landmark"
+              autocomplete="off"
+            >
+            <button
+              id="setManualLocationButton"
+              class="secondary-button"
+              type="button"
+            >
+              Set
+            </button>
+          </div>
+          <div class="manual-location-actions">
+            <button
+              id="pickLocationButton"
+              class="secondary-button"
+              type="button"
+            >
+              Pick on Map
+            </button>
+            <button
+              id="resumeGpsButton"
+              class="link-button"
+              type="button"
+              hidden
+            >
+              Use Live GPS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="trackingPanel" class="panel tracking-panel" hidden>
+        <div class="section-heading">
+          <h2>Live Tracking</h2>
+          <span id="trackingModeLabel" class="tracking-pill">Nearest</span>
+        </div>
+
+        <h3 id="trackedAtmName" class="tracked-name"></h3>
+        <p id="trackedAtmDetails" class="tracked-details"></p>
+        <span id="trackedAtmStatus" class="status status-working"></span>
+
+        <div class="tracking-stats">
+          <div class="stat-box">
+            <span class="stat-label">Distance</span>
+            <strong id="trackingDistance">--</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Est. Time</span>
+            <strong id="trackingEta">--</strong>
+          </div>
+        </div>
+
+        <label for="travelModeSelect">Travel mode</label>
+        <select id="travelModeSelect">
+          <option value="driving">Driving</option>
+          <option value="walking">Walking</option>
+        </select>
+
+        <p id="trackingRouteNote" class="message" aria-live="polite"></p>
+
+        <div class="tracking-actions">
+          <a
+            id="trackingDirectionsLink"
+            class="primary-button tracking-link-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Navigation
+          </a>
+          <button
+            id="recenterRouteButton"
+            class="secondary-button"
+            type="button"
+          >
+            Fit Route
+          </button>
+          <button
+            id="stopTrackingButton"
+            class="danger-outline-button"
+            type="button"
+          >
+            Stop
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>ATM Results</h2>
+          <span id="resultCount" class="count">0</span>
+        </div>
+
+        <div id="atmList" class="atm-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Add an ATM</h2>
+
+        <p id="authPrompt" class="auth-prompt" hidden>
+          <a href="login.html" class="auth-link">Log in</a> or
+          <a href="signup.html" class="auth-link">create an account</a>
+          to add or report an ATM.
+        </p>
+
+        <form id="atmForm">
+          <label for="atmName">ATM name</label>
+          <input
+            id="atmName"
+            type="text"
+            placeholder="SBI ATM"
+            required
+          >
+
+          <label for="bankName">Bank name</label>
+          <input
+            id="bankName"
+            type="text"
+            placeholder="State Bank of India"
+            required
+          >
+
+          <label for="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            placeholder="Street, city"
+            required
+          >
+
+          <div class="coordinates">
+            <div>
+              <label for="latitude">Latitude</label>
+              <input
+                id="latitude"
+                type="number"
+                step="any"
+                placeholder="12.9716"
+                required
+              >
+            </div>
+
+            <div>
+              <label for="longitude">Longitude</label>
+              <input
+                id="longitude"
+                type="number"
+                step="any"
+                placeholder="77.5946"
+                required
+              >
+            </div>
+          </div>
+
+          <p class="form-help">
+            Click the map to fill in the latitude and longitude.
+          </p>
+
+          <label for="atmStatus">Status</label>
+          <select id="atmStatus" required>
+            <option value="working">Working</option>
+            <option value="cash-low">Cash low</option>
+            <option value="out-of-service">Out of service</option>
+          </select>
+
+          <label class="checkbox-row">
+            <input id="open24Hours" type="checkbox">
+            Open 24 hours
+          </label>
+
+          <button class="primary-button full-width" type="submit">
+            Save ATM
+          </button>
+
+          <p id="formMessage" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+    </aside>
+
+    <section class="map-container" aria-label="ATM map">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- Leaflet JavaScript -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <!-- Firebase modules and application code -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
